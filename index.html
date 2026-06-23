@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MBV Sales Consultation Checklist</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#2B2D6E;--navy-light:#eeeef8;--navy-mid:#9698c5;
+  --text:#1a1a2e;--text2:#4a4a6a;--text3:#8888aa;
+  --bg:#f5f5fa;--bg2:#eeeeF6;
+  --border:rgba(43,45,110,0.13);--border2:rgba(43,45,110,0.28);
+  --radius:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--text:#e8e8f5;--text2:#aaaacc;--text3:#7777aa;--bg:#0f0f1e;--bg2:#1a1a2e;--border:rgba(150,152,197,0.15);--border2:rgba(150,152,197,0.3);--navy-light:#1e2057;}
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100vh}
+.header{background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:0 2px 14px rgba(43,45,110,0.45)}
+.header-inner{display:flex;align-items:center;gap:12px;padding:10px 14px 8px}
+.logo-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.logo-circle{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,255,255,0.2)}
+.logo-circle img{width:100%;height:100%;object-fit:cover;display:block}
+.brand h1{font-size:14px;font-weight:700;color:#fff;line-height:1.2}
+.brand p{font-size:10px;color:rgba(255,255,255,0.6);letter-spacing:0.06em;text-transform:uppercase;margin-top:1px}
+.hbtns{display:flex;gap:6px;flex-shrink:0}
+.hbtn{font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.1);color:#fff;cursor:pointer;font-weight:500}
+.hbtn.on{background:#fff;color:var(--navy);border-color:#fff}
+.prog-strip{background:rgba(0,0,0,0.22);padding:5px 14px 9px}
+.prog-row{display:flex;align-items:center;gap:8px}
+.pbar{flex:1;height:4px;background:rgba(255,255,255,0.18);border-radius:2px}
+.pfill{height:4px;background:#fff;border-radius:2px;transition:width .3s}
+.plbl{font-size:11px;color:rgba(255,255,255,0.7);white-space:nowrap;font-weight:500}
+.cstrip{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 14px}
+.cstrip-title{font-size:10px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.fgrid .full{grid-column:1/-1}
+.flbl{font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.fgrid input,.fgrid select{font-size:13px;padding:7px 8px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);width:100%;-webkit-appearance:none}
+.fgrid input:focus,.fgrid select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 2px rgba(43,45,110,0.15)}
+.swrap{margin:9px 11px;background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden;box-shadow:0 1px 4px rgba(43,45,110,0.06)}
+.shdr{display:flex;align-items:center;gap:9px;padding:11px 13px;cursor:pointer;user-select:none;background:var(--bg)}
+.sico{font-size:18px;flex-shrink:0}
+.sinf{flex:1;min-width:0}
+.sinf h3{font-size:13px;font-weight:700;color:var(--navy)}
+.sinf p{font-size:11px;color:var(--text3);margin-top:1px}
+.scnt{font-size:11px;color:var(--text3);flex-shrink:0;font-weight:500}
+.schev{font-size:12px;color:var(--navy-mid);transition:transform .2s;flex-shrink:0}
+.schev.open{transform:rotate(180deg)}
+.sbody{border-top:1px solid var(--border);display:none;padding:3px 0}
+.sbody.open{display:block}
+.crow{padding:9px 13px;border-bottom:1px solid var(--border)}
+.crow:last-child{border-bottom:none}
+.cmain{display:flex;align-items:flex-start;gap:9px}
+.cmain input[type=checkbox]{width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:var(--navy);cursor:pointer}
+.cmain label{font-size:13px;color:var(--text);line-height:1.4;cursor:pointer;flex:1}
+.cmain label small{display:block;color:var(--text3);font-size:11px;margin-top:2px}
+.nwrap{margin:5px 0 0 29px}
+.nwrap input,.nwrap select,.nwrap textarea{width:100%;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);-webkit-appearance:none}
+.nwrap input:focus,.nwrap select:focus,.nwrap textarea:focus{outline:none;border-color:var(--navy)}
+.nwrap textarea{resize:vertical;min-height:50px}
+.drow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:4px}
+.dcell{display:flex;flex-direction:column;gap:2px}
+.dcell input{font-size:12px;padding:6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);text-align:center}
+.dcell span{font-size:10px;color:var(--text3);text-align:center}
+.rrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.rbtn{font-size:12px;padding:5px 9px;border:1px solid var(--border2);border-radius:20px;background:var(--bg2);color:var(--text2);cursor:pointer;font-weight:500}
+.rbtn.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pbadge{display:inline-flex;align-items:center;gap:2px;font-size:10px;background:#dbeafe;color:#1e40af;padding:2px 6px;border-radius:10px;margin-left:4px;vertical-align:middle;font-weight:600}
+.editbar{background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--radius);padding:9px 13px;margin:9px 11px;font-size:12px;color:#92400e}
+.editbar strong{display:block;margin-bottom:3px;font-size:13px}
+body.emode .swrap{border:1.5px dashed var(--navy-mid)}
+body.emode .crow:hover{background:var(--navy-light)}
+.add-item-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--navy);padding:8px 13px;border:none;background:none;cursor:pointer;font-weight:600}
+.add-sec-btn{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--navy);padding:10px;border:2px dashed var(--navy-mid);border-radius:var(--radius-lg);background:transparent;cursor:pointer;font-weight:600;margin:9px 11px;width:calc(100% - 22px)}
+.sec-ebar{display:flex;gap:6px;padding:7px 13px;border-bottom:1px solid var(--border);background:var(--navy-light)}
+.bsm{font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);cursor:pointer;font-weight:500}
+.bsm.nv{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bsm.rd{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.sumcard{margin:10px 11px 5px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:13px}
+.sumcard h3{font-size:10px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sbox{background:var(--navy-light);border-radius:var(--radius);padding:9px 12px;text-align:center}
+.snum{font-size:24px;font-weight:700;color:var(--navy)}
+.slbl{font-size:11px;color:var(--text3);margin-top:1px}
+.actrow{padding:7px 11px 28px;display:flex;flex-direction:column;gap:7px}
+.btnp{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--navy);color:#fff;border:none;border-radius:var(--radius-lg);font-size:14px;font-weight:700;cursor:pointer;width:100%}
+.btns{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;background:var(--bg);color:var(--text);border:1px solid var(--border2);border-radius:var(--radius-lg);font-size:13px;font-weight:500;cursor:pointer;width:100%}
+.btnp:active,.btns:active{opacity:.8}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--navy);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;z-index:999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.movl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:flex-end;justify-content:center}
+.movl.open{display:flex}
+.modal{background:var(--bg);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:18px 15px 30px;width:100%;max-width:520px;max-height:85vh;overflow-y:auto}
+.modal h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.modal p{font-size:13px;color:var(--text2);margin-bottom:14px}
+.modal label{font-size:12px;color:var(--text2);display:block;margin-bottom:3px;font-weight:500}
+.modal input,.modal select,.modal textarea{width:100%;font-size:14px;padding:8px 9px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);margin-bottom:9px;-webkit-appearance:none}
+.modal textarea{resize:vertical;min-height:65px}
+.mbtns{display:flex;gap:7px}
+.mbtns button{flex:1;padding:11px;border-radius:var(--radius);border:1px solid var(--border2);font-size:14px;font-weight:600;cursor:pointer;background:var(--bg2);color:var(--text)}
+.mbtns .bc{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media print{
+  .header{position:static!important;background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .actrow,.hbtns,.add-sec-btn,.add-item-btn,.editbar{display:none!important}
+  .sbody{display:block!important}
+  .swrap{break-inside:avoid;margin:5px 0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-circle"><img src="data:image/webp;base64,UklGRtYjAABXRUJQVlA4WAoAAAAQAAAAFAEAlQEAQUxQSM0MAAAB8EcA2G5F2/8dlmXZti3btiXZkiQjSbYkSTKSJBnJ9TJGMsbIyPUmSTKMXC8ZGUkuI0m6rut+ycj9MpIkSZIkyUi2JEm2bNu2bcuyLMf9Mtdaa+91HsfRnxExAcDYaF3Xs6/6e/s6DNBA/lqosnPhKnWVzlqIiLaN+e3fpzoTIcFpFZ3jG2n01Ux96KiRmZZcu8phMe+vvkiIK9LxNovFv92uCUsqNLSZxhI9fCYm4/GajSWcGpGRsZLBEs/1CahlHQN4VymdMQuD+atoqt9gYK865RLbs4KDzrhU+rcw2EcyabYx6HabQAbOMfh2hzT0+jQqcUwYXeeoyBFRVJ+jMqcEYeyhQsfEEH6FSm2XwkheLVgpg84LVG2ZBIwNRzmfJDBSQPX+wL/qe1RxHfs+opq5146K/p15x6rCStY9Q2UfcC6aURfGGPcrKnyHbzWWyjDMtr+h0pe41odqt5kWulYc9vJsFFX/D5ZFcspDg2PvUP1NDGs2CVhi2AESeK2x6wlSmDPYdUECJrg1ijS2MqsqT8QYs1aRyFVeNSGVm6zSd8k4ZdULJDOrMyqUoeMmxKgZpDOn8akiT8ixwadVJHQf2NyHlK7x6RMp82x6gaT+zKVQmpZBLk0iqXYvk+oKtDgxJq0jrSkmtZnE7AKLtV0kdpRHE0is1cei+A01dphFMw41y8Dh2jwSm+9h0RpSexbn0IBNzjtgsPEJyY1xaNQm52/A4PANUpt/zKElJHcjxqAWk5zCS2DwpkPOWYxBAw5Sa70C/kZPkdwDg0E/2uTYPcDfqhxS66wDg5eR3Gwjg5oK9EwDf/UDJDcVYtCIQ449DPwNXyK5xzqDfkRyzR7gb/U9Oc57YPA/HHIyCQb12Uit8xr4qx8huVdlDHpmk2MPA3/jl0juBjB4EcktNDGoLk/P78DgVZucXBWDOrNIrf0N8Dd0iOSmDAZ9Z9HzFfA3nkJyj4DB0xY5diuDkmkkdwH4q28iudkYg/pz9EwBf/VDJPdOZ9ArixynG/hbc4HkbgCDlxx6HjGoNYvkvgcGrzvkZCsY9DSP5A4Df2MXSO4JMHjKoqeLQdW3SO4O8Fd775CTTzCo+x7JnQb+avtI7n2IQS9Nep4Df8tOkdxTnUHjFj2NwN/mNJK7DAxec8gxEwzqziG5b4G/xi6SmwozaKxATw/wt/Iayd0DBi/Y5DhJBtXfIbkrwODfHXIyEQZ9kUdyXwJ/wztIbkpn0Is8PV8Af8vPkNw9YPC0SU+YQa23SG9mtJ472gckOXvVX8Ga/gxNiHi1FOaLvoWUf6zjyniBNMT1DpbUppD8zTaGvLPpw8JOghttd8hC+y+8CK85PEDESU4M5ZCP5mM2xE6QlXtRJkyYvMDCJAsS58jOw2YGLFv8QGtUp643gyw9Ik7fQK4OkTacY4vzTqMrfoCM3adrxuQMOi1EJW+Rt2Y3SdqqwxzE1afNNTFqOu6Qw9bt3lfNGiFlu8hmM/+hJ07FmMmn/8/+3kBC4gy57Vw2GuqbsdiFiDtJ1TVdIc9XqpWmrztMQxyPKexpDvl+3R9SVWQfWb/dqKihLO8QFxIqqjpE9lujUeVoczb/EC8e64ppuUQZ/uuRWlZQjG8rFPIkLQfMDkdUUb6LojxpU8QPpiwQ/1ajgtozlOfrePB+tgSCd4PhgLVfokz3k4EKf0SxLlUF6GlGLuiMxYMS20PRXg0bwfihIBvEraogNJ6ifF8GYAklfFVWaj13IsK7+tIKfUApt5fU4L2YsKuEqo9Q0EOlM21JymkslcYLlPWj0tDeO8LCqpIYuEVp35ZCdBvlPVsC3xQEhrGiJQ5R4umiTVkiw+dF6rpGoRcn9DeU+tui9KTFZhUj8gHl/rwIwxnBmZpvVQco+Ubfxm3R7fpVe4iiz2j+6CMo/Ep/Hl1K75Uv2hRK/9iXWFp8lu7HBIrfqfUhnJMfPvNhDh8Ap7xV5B8C3np7bT8ErHqqPMaHwD1PQ+aDwImXyDY+CF5oHlrwYfAAPG4+EFxq7mrwgXBHd7dgU2Xf7c5Pji3upbiwCa5rz5Hm26W+mggAgG705Xmw6O6JQ9HdencM/jTUX3B48I27TSR4uzUMLoeukIdWh6sE0vtpIQpua/PIRLvK1YxDzlqNBm7jJ8jFQ3CbOEVic79q4LpiEdn4o6s2mxh70AD3P1h86HW1jLRu94DHthSyMQ1uozlaTivBY+iDw4dVw82gScp+K3gdzSEbrZfgdgUpzcTBa+UF8jEXcRPKU3LUAZ5/tBgxDW4HHUJy/eC5+gz5mKtwo80joaO6tzGLEfOGG/hEh7MF3qtPkY937eC2G+n8V40Pg8jIKcONtkTHWQv4eMiIg0fgNnpERxf4+AgZOQyu65DMBfBzzOHDcpm7WTKOw75sIBsvEuA6vEVFuhX8jDlssJLgXi8QYf4IvnYXuJCbAI9PkMjdSn+GkYnOdMTLJBF3A+DvKhPMuTB43aXBmTT80TaZMGuA18QtDYd14G/klgczOniusUiwR8BnjQX2rAbeXyCJHyv8qrQYcP28DLxr70i4GwC/DQZcJMHXQxJWQr612NTZb6rB1/gNBTft4Hsr0m7ttYHPZSYFq4Z/TQ5pv3eC78NIYLoL/K+lLNMERfyRAGcJihiiDGeLcUwANhQjXKAMR/2LXBGwDcXUbknDr3wLmepzkkWBj7Rhl18ttvp2w8V5TZxd7lMbKt8ehuLWE4c3Pr1S31V1kcps4nDOnwn1rUOR9Sx1WOHLsvqSxYJl8lK+bCjvOFS0FvKwwQdtS3X2pFY0yJN370dKeUkoeniePGz14UR1KShuVd+Pm5dp+rLeDEt108WofL19j0xMeorfq+4L30LJJQv5+DdPTaj4fMgnvX/LRE5ahpdqW3FnUV/0jmvkZqeXZkdx++BnaCGL7Nz1UoWKf+eDXruHDM1pHuosxb32Fvn1Aln6yEMDKn7IU9UKMvUbDwnVdXupOUauvvdQaSqu30P7EbL10kPCUVzSXXsW+ZrV3ZWbanPaXLUcImMLEXd1jtqw2VUKWVvjLo6KH3ZRtoC87XQHecXN/5nxjcOcJ+70G8Wl/6zzEpnb6067U5wV/lz0I7IKdhSH/Z/7Js8dp97DgupOPtP8Cdnb7GFGdXbk/5aQvWalh0nV4RsA6Ljhjx3y0Kk8rABjDvn7KeyhwlFeChouGXSueYhZysPFN8jgefCaUR+aHBr3tEYAh+1aT5MPAmflnhoeBDY1T+XmQ0AveDacB4DLqDfYl58zq/swIb/bJPhYK7818FPPiq/NF9iW3gb4+0J4+YRPtcL7EfzOiu5S8+295ApfgO8NgjOXNf8gJ7d/lEMRF8WWaoZiNoitRy8K5GWWewdFnpDZF3qxwo7Abr6B4u/Jq9Cvl8AjcW0NQClqOVk581CiP4jqYABKtiCnzF/KoHQnpJRb6DCglE0JObl/tOlQ2rPySf/lTYcBJe/Ixjyarjc0COCCXJzluae1IQioJhechiA/l0tGCxJciQXrA9Uml9lAwYFY7rVAhR2p2MGC76SCzcGCO6m8CFi1VBYDBqtC2dcCBqZMsoELWyLJhYIGXSLJBw/WJGJGg6ebArEqgweGQNKgwnp55EMqgClxHIMad6VxqqsBboWxCqq8kcWsMsodSTgDyoAGSdgd6oDyrBwyukKgXg4fDJUApKUwBmqN2zJw4ooB40YE/9JUA3AhAPuFgoxj/n2qBhUvcc+ZBjV/4/CuUK4o6ObdHCg7csY4y1AXlG3y7SkofYhrJ5raoPKYZ0lQfeS9xS9nEQh8zK+DCgoAlph12gJERq85ZfYBnV8xakInBMoWmZSfB2Lr9ln03KAGjJZ79qTHgeSXzLnrCdMExnvGFP6RBLK1yiOuFJ6GgXLtsckRZz8J1Gtj/Lj+JgYMDP+FFfbJdBR4qNWcs8HaGkxowEbtCS3HOZ/Ms+9qDeClNk1JIto2fnSZdmEX7vOnS8+byoChZR/JcJIAAGXl4eHFxZWFuZmxL5JRHdiqNd4QUSj/v89qwOJnNNhRF1zW5ygoVLMLIL6nvrzOMND+orybKMcAZlR3Bkx/klHbMteg9kppz9kGMKIws5lxAJvKyiVYB/GcovaA+31KsofYBzCroJsGAQAcKucjyLDGUUyHEACGlHIKglxWh90pCYBzVaxosoCkGuwEiHNEBT+ARFcCd2aIBCLnwbqqAam2B+l6AAQ7HpwvDMkA/CMY2XkNhFt+E4RBDeTbW3IXQyDjn0vKuWkGMe+UTn6hDQRdmy2R68cg7KelUHhTBfL+OVske6cNRK69OS/C5XQSxB5rP731Z6vXANlXJWd2T21E6zP529P1N61ReBCMaOUdPV2dL1+/fFwTBuIBAFZQOCDiFgAAkGsAnQEqFQGWAT5RJpFGI6IhoSXSGUBwCgllbvxn+W7AHtyy/v6/xO8k4D57k2+W4mEDTxf9755v6S/Wv4AP1q6Z/mD85b/E+p//DemB1BXoO9Lb/dd//6S/pv/iuzH/Ef1X9rfaPyl+Rvark2RO/in28/X/3/9rfzL+/P7d3l/J3UC/HP5z/qfzF8TzuCgAfXH/i+F9qX5AH6y/8H1D7ymgB/Nf8B/v/uc+lr+a/9f+A/0fo4/Pv8V/3/818A38w/tn/Z/wPtU///23/uL/9vc4/Wr/2kE4o0WibanNj8BAW8LrCQXBfVxQhejC++NRfndxNOZ8RAz2sWwX04+py0K5hAWYoPb1iOb6cguBwv79tGRTheGkskx0WwX04LTWyAQKSPnknh2QMF9XFGh0k4HtBjIJwSxdwwrgUaLSJyUr8qHY+whXPgcmgr0WwX04Uwge2xGHy3k1G2oFQnOi2C4TG0wAaQub7+C4WWDKEYo0WkTFrizI+txbNnCRPcC9vQNKTpBfVuftlOgV4kFtQB016rDb4amoAiYf5rbDvTrRHPQcG2ZPUrFsC6NV2XwuNYpqDmGDyhk+ksdDb8vZyz15yiGiLGirHetwprIKVB1bEDtyoXNpDlSwICNoYgsK6/r4kX4WFRBpa4xsrHgCZLTqvAAEAgcGcPPPL9TYX1JSZd7WN0t7dsp2VZpg0AFoeb4CE6VN37Vs6hMAMn4UI6bCMai+uUfupbt0brJAUE6tPuj0GVES60runutgvmWIGHUCOS6lQk1uMcMKvXJcGrAVcmF+Tz/NnW0WE9KzgyNST0ypcQJj4ySn/OSRb4vn/paa7fdf9yqzX6zcUHo4ZqcKiHtJjNDgKmTO16lniInPsl3jCqInKKGObkXhQTgnVoicFA1x4Z9OPu/tVBo4gMstJX/TcLp0Xi230mOY8ZtU9R0dkMkI/kVVcBjj1PZxaHJAVGhUdUEiWu4amPCLp/Nh6tBOHQaQUILKJn1dKa5MRRodwDrL+Fy6il/ah1NLJRdo/Ao35D02r3nvIBpoeAI1rVfi7HPswgCVIHBeg3Wk+v8V3OonNVqTs7TPQeJx+IEUFwXyMno6BbRqcz+uv+dYQIrCQXBfVyhV0q4QuBA7z9zuyOXoLB9XFGi0ic6NNl9OPYAA/vvloKcfAKmy+LXDMnlOONpq2Jt+916KRevKOHn3QR5okffx/B5IzjczJS6+ldXubN71nkp79uPYIJvanPoEsplhxsArb3oHMSvXGONRnqEeMTc41f4wMqbf0kSxdtzhWai9Bln6ZC8UDaQPXkxYVjWG2PWGQ+uSamTLp7w/2MkGmIIRKQ8LOswJfPjktyUMmTZxAQbhfYl/dspQQaIP9W8d8Fh7uZ3hNiGgXxSWHCrp9aPmSBRzOfr+jXMjxh9A5ubI3j6KW1LEnX/ZADrOzQ7bB2OZE/dhzLuEayC+tDgd4zsjsaQD18ar7SU0B08ZAVmJzPZTMkuS4G+J2I8EjovYeFetFQKeUyifbS02et4NUEhMmSsf+hB6GvLybzeFoirrvKWAJAw8qWpiD/w/uQFZXqEFuXrnFf9ANHQ/NTR3e+fi7MYiurJA2LcDerZrnvfsYwvbgDMeS/+kPRIxANivB8a2E2KXQvwRD5Qg6yy78knZL2TFihZ/mjwriTW+UuB9keunYjJ+IgwJAkTYoYyZbrIv4jIQmMGokft7EQ23wDwLtCQGhAt5PnfPNbgOAEsAYMRCVfFfn7nYjYwTi9YjGV/o/y4VSDH3VYkAIlkqB7WZR/ueyHnUtVX0jeOlKWyvT4Qd9Ssj3HAli5x9wrOHpe7LQ6N+fYjXY7/ZesnCbtvCTxhzO/mlTE+sIskB5e40EHO62pqhoMITrwhaTNZ4f0UDvVu44hbyFNd4DoN7oS++sctvHVkhXmnVNADh3ACt3iwEOmZhZMNIYO6NDpfQ+ewOB7F9+Gj479w4MCbXIutMpkc2pE0g7VmusFORW2U9ipg13zblzZMT/QJCQQVYMteT5nDbBzyRgDVaAH5ZWYmX5I12B24XWmH2q133Q9QFUKQRduuSEJITgBg1VlcOEIDx6JhQsR/NpoPtXfXh7cOmIYAmIkzeezFYhcBbdUou7+keUqKBDG+L9UOjKagotDE2qYJluf+3QOsOeahXwgQCSXt3ViGCR9GH6bvl7MAqwGJ5GZQp+Z53vrANqPZrjOXBmt+ABMLVrvFbnkGf0l0KB50W+1A2gUZPM06suk0yE7U45LCMDX4doMkOT8epYNP1BOZ5AShbtQCo4TXGKkGZ+5IQYzOhye4gQPhQ4hKbzE3WgEuX23z2u6lHX3G4QghgeW0sljXJkVRX3c+v9qfk5tJabVaHeZ/an3HpJhDWi60ncMfAQ9ZID6d7ML+d+/hGnFxKfkT8wRUDE4rl2SWzzKqIm2uz9ZBphEWV/qRfLJk86YRftBO0EeAhkdJhFYX6rIItV0CrR21NRjkRxNKkUgLpJex/qL2rdZwKfaPzhYRTAujCIfcLGE4aNLazPu6f4XCTb33DE9GrDFMGnTe8EIu8+QDvH6skroj8eRCcpeQlgVHTrdkzo99tydZr9HqirNf4BWBKUxbtk2yWZVLgMzSC7BwM/PuoQ9aeSJ/tGHUKi4TYKjiKThYE6QCcgJN9myl7ZYWsZheI9/UJ4PZkWyIRH38CW+qBE+27hAP4BzMTk6tMXFWENGUCd5Y3VhTelXRGE34Obuww0oypywkJIEqs07f9BW+pL9Nv/rqWtdAIy04EMyMAs8j7+TnlVMaket65T1O61Q8an6J6a+bYl2AlR1b6AFvRg5MBFrWfOTI/DbVsUXNoEOOCTHnXg5pOlM82C/IvEpJWdwwUcfLPowz3KiQTe2Ou61vxVkuhsLQQxvQelarcmtChE9/EWyiad7KRrxdi2bfcpSs8OR+QZi/KA4fbx5lV64O/HxjTQu2tBXOKVvPvF+6LFrGKK0H44vE0HDN5m/9wQH8t9hf6aNVGImO2IKbt3mFDg+SW1O2xbSk6lRgXMnpVtCM8aEXyry1LDO/Fyw1vI+jYogKA7Fwut8WuEOFASUHS5AxOvMVHpPvQUojZ7STpkGP8TLQDkMCiXgPtL4xS8gZ/7hS7VdEVicFplsjgyAlpWTmBAGc3calJ1GnD7aNkw1RDXmBuB1/nMN2gN0UKJcDKm7leT9h8pznjomh5vbs7XylvBD12p2tBlRpdsJL3a9LEpwgEfOVfeZaDb9Ug6tAMviW4YPZLP6KsD975ME/ckZ1Ky7RgRKlcTyHH81nT/YjgM8R5shQqztCOrcxMNhyidh4ix/GTXAOmxYanzu+jP0MuirrNLIcm7L4UAcFi/Kzn3HvWKe5RLjZPCaMqde2st4oTweLNWCYURM0rq8w5YdlmgSkbwHJuRKKPvKd5mbr0u2fe96k2t2T3XTCSXLLb6+XLv8Zl/pEfWWLG0edKEAefhw3fs9S3P/M7tKWCwGf4QyNLBLn8bfPtbSwjDdGIiJH/gA5xgd7iVXKXQKgKl84/43HgkrhvzKX3ZTUkXQ4hQocWmUpsk3WHGdJLzFoF66kSAnZAEbhIeq47jSiWDKharVNeDlbNFzw/PW1gfWd0PNOqm1le0q4OOSBng1r4+gRvQaKYmMaxaxYH4SclyS69LHPTPLoMiun3qP8BxgjNYzwf7mg8utgYbXt3WpV1+aGXbrFjm5MaSqPg3Tcbll/zz1PT1DMSOnRXBAzY+l+j5BKTwIeFUQITgxmcMusqUeTtXAtFu3++tf0EDleDUvcXmv7FvCVepsgCwScc1sWA/uKDr3Ss8suK/SLUQ8I3+j1YRfPqxFOGf8UhIP/h8V7IwvxRDhcvW3/BPy8sLkstFO5v4a6b4lDa1TpgShBYSbqO7SnkWTuicqy3v15v6eiWWsKIhp/MRY6TXcsnw/O4d0hhEV84z2P0R2pP9VbvtFiR3m4nvedff3XaPyDuCa1YfeaFlxMQ3V3lMzLm5F9+HjXsfGZj21StsAaUBj4mfeRglVaSACPjUUiPc+Dx6Mz7A+eH/Ct6FdiC4WXAfspeImpwZOxkY+PvhZPc1YFoN41/oBZCYqwn16smLVaGJ7aHG1VZ4NhtRXs3qpvpp8s5h8h/g1arfcWQZiBKuhSDiE4DCEGnbZGgAFVxM8IYYil7WnZAWnG6HyLpAxaPkHcHys85muDjaLNifEvroBBi9Gar5xe360MLLRjRUl1/nFfXwvio1T+HcCBk8xAitDVUKwIKaY2MozBCpiE2oiLDC1+FATMNGzCjraV8SPElesF98eO6dNUq6hQY1ipmybqUbR0aYfWDpMDlod3soinINaW4Los+h1GMzwGDm178xnmW6g3RavjHoFK2BrmS7LLFAsM4nuZuc4tou7qCht27AYYNqihcBtWrgZ+4ceJrrQX5m5fLuuhPTwdDcsh+f/TZyslAjOqyErO2hrawPfQ6eEq7l7UNV6CVbJ3pv8TtnTOgD5WTtOyz5+sU6o7vu5cTDcneOicYngy9OeidUmf+n/FLiu7PzptEY0bkxPzajyoXIlHtX2+vahm8NGzBP9O4eDv4SbteOXqgc13cL2Z9Apws1m9rKOwcUleJ7ahuqd/guMkqxBnrD5bFivQUMVx0jCG2Ope6Aqfx9VBcwBeFUuvnQ2Oj2tDiO/YMIhVIu0EHsOoIA3crWVxUSec9s7s1hB3Y52fWYfH8yx1m+b2LOZ3hxTGq1AXYq1vXKYMCQE6LoX1pvIOp3MvfkBlinvk9dNkz3J+l/MbnFRrFZs+VCAyjMInyzHb1sYozk7vPkopoohGNfdcRpm5F1Wcs/EfpeQnW8dEh3oSw5x94zT4IsbyLAvuasYpfdXmyo/Z33sNGJ3udaJrr+P+doV5Q6zsogRvTfSEW57GJ4lztd5KacImPc+/Fd0DdhoN1j9STeAktGfjovR6lvkaIVZT80sm+Bdt6h7CQgdNsWcGdQLJeoViXJ5I3PQEcUjD55W0Ux+Qomsofh2CZtEY7Toaoax1AX5ByW54NMJXLOnsZEEFhgbIZksLMccvTjKEhGanPRvvtM6P/eaPPp/n850Vpzfc9+nzHJZ6JPdBYsB1rIlNSmpuWr1dCyQN4qy/dA7LCHnJDRCsJDCVCY2di3ryPfsY3Q2UjZXaEMg054LboZVAJ9/GJYD/xHZXkYuxU5XkYIs3xrt/QNpTPW3ulrvl+/Ag4ilkurIm7Al2dyv2GGL9WY1DoTSQsyqAXhYT1H1HgPRGmHyKRHFtMBVe0iJdLlo9VM8+20Os0LBZSkbwxUHnJ+4SOj0cw6UPTGWCZo/3ugJfbUj2S7T0JJE7XO/Dxr2PjMx7apMjSjSBD9I6pnwyzWwMz/2kKi2MWrCwy9FCkO5JUovDKhJ2puIvPn5oYhJAQcMptBvPQ8/0evbQ4e/CnXyixAb22kLiWa7bmShwNvqPjF9YKlH1einC9GuRk4bxNZSf0tFXK7jI29yux9aGFiW4Lp/pT7sX6oKkWDP/BPYk6KDVxeLOSleXrlhQ89tYdxG3wPoXOPun8zHdgoVuF+6vdR6NtzKu+QnmYoauZ/50tjVRxv26kcburpugffmQ9lL+PKNDdZxws1z+1gO3V7C+CTyK81ZDbCSzxG5riXsBiMO7g19QaHS0eGHOUFoAgbGqpzSztFl/J1jxqD5kuGkatDYGxBq6Xe4sUgAg71Ur1k4/HkojtShAktht8pUJj5MeW0RAfI1KcJ1Or8vhOJLAosCAsZft9OsXoiEAWEDumhCpUnm7gqESWZ/GMyC7d1LUNVLzrM01BXp65ebVuefzlbODVU7e8/6TvVv9zIgl5BZTyj+pVXLkUrHXVI81Yjscza8OC+RTDSqDVaLE9s4Ab2vDCrSHX6JFmN4w99/g1SrGDtUZHgPEnIxN4gsZ0RvsMMrtbzD7puv4x3acdqUV56QH3qyjx+EQGOuS56udkfmm1ALOv1ko9xju490ZZloEO0kWRkGF5Lz7UYYIB3i8iamhz6ijU5q2jzhfKOizm9g1pHbiJbvi/TSkJkvxo4tn/jdRbDV7V6/AazmXSP22NIR1a7flCmpJXy/BCcckgCg3sDDmDuru0YiyWxOFWO/PouHNzurNulbSFCtSkVfdZXQyueWkSEsaHd6DSQxxGAX/X1IXfP3w0AjyW0eR6HT3HEfEUHjRmsDk8Q8tRK5bAY5ZDsdGrWHIy7Cva9dJ7gJm0KTm570llSfubLwoPYL/Sr6b4+FhvU4Djd58DuDCdXqTOoBIFgfyDsGwJgalIi+e6azw5Ck2FpHNX2IkOJPHUmPbR2RZqylbbUtxtRRTMZbu4dHHSgqb7jT7J5x9D8NXX3SaZK9QsEYxlY8QXCRX2lqUm8Bk3zyr0gVM59wgJx9rNr5ULk6je5hBRw9AyMMKGkx1N5uhCBi0Uc4Cjr29LqYACquB5EVGbTVm5E2lT2kUEIwHJoI/TPAQkrc2wXKIdlIzSuxO8/Jba8s8zU8ISuFJKveEMrvNyt3pPlKCSKX2S2IqiwYOAjxBWKseJDP2EdlYuBnrVAEhmV51seT/GtI73Cldnx72d+alGCKN3yREFup2Bze6VK+//7R7lsnqS5n5L4NCddDWTHAedVIIXeiqwZo5FhS1P4IMX6cg2C7biuf3AtpwrYxNKo/muw60vYk651TQ7UijT9UmTsg0bv5zPd0gq74X+GCOYcfuIFwYqlgFj38DIR1w82if1+slwg4QkAZFk4LjcRNSb0v3lELYGY2O3Mnz4TRVT7x358Y9w/yaVcNtUnwaH4HzPtVmsb9b4S02rMtFp2K7vLQhvm5qM9EfrEXdG5vY+YRz/M99UCb7qa15tphexiaeu8QZlJ4S7w+4UZQ0a1WdH0s4YH+ZZ1BpJ2ucEZ5WR1H8CvZ6Wi+b8vJ4vUrfym9C8m+QZRGZE+fmCUvbmB7LWCmXOOCZ5uRxFOJL/lsrXA0Mv993EF2Ox81uN2VTAhWECbJlJ732pMjz828zTZjq4XUNadbaYyspx2k7f6nsEpu5dgAuaSxWLE9af1G0q6g3nVhcp1XGanSQqUXj8tkLzTTPCh3eK82sxin/fT+ResnXS5UNms3uFbyVyvqMj/7roeSRisnOzScXdVH4hpo9zDx0UzM9FbzbxdvDHjFpzLWUZiyyz0kFMOjgNuIwyuALMPONoIlWEn9xSbvT7qtOoliDZ7W7DHqkmcgWzzAmwnm9B63L+8Jl3eJqTa8zdmWjj9BJIrYM3D+EaqhbD3UaY4iLmMBPt0zb1J/ysY5rLPPU1ICnqFSQtXYebljpuZtCQhIl0OI5dCrjhD9eLZtqbL4FNPxpewuzXpEAMMw7C6p2Hq+2Ikzi3DWv3ZgaBUo5dYg7A6qskxbX0BK2qFqo7ILUKY3RNoa5MCfXgSgLyqTcRcYBj61K2WH+WDCzpEuapJv/GiIl33Psnw8fxBV7x3FDPAK+uFHhWzS4NVr4Jjxa9nwODMMBg0PtFKoCUtR/wVI44TvpU05h7gTCwb22kLiOiBlLSvC3gW/nak5pefkhw+yD2mZnP6zyZx8z6R2qX133ns2fdnRnaONOokyz86SLFmFlME4L+CX3LCQ+ar+S+58qclk4+L8sD+Ujg4d8tcdGpo3AASEN9bal/jvzokYuDY+oho5MvCKpLyIPL+sEK0nLN0aPP0CG+fNzQTcDbVreRE4ocjeliJ2GVCqUWUl3rvRlluK0BvZpjgThBfHKtAgoQs+R54sW93RDvlKsM5vPT3IM4UT222a3EGzzSZexqN1hQWIE9+iARpV/d2FFayZugAAAAAAA=" alt="MBV"></div>
+      <div class="brand">
+        <h1>Melbourne's Best Verandas</h1>
+        <p>Sales Consultation Checklist</p>
+      </div>
+    </div>
+    <div class="hbtns">
+      <button class="hbtn" id="editToggle" onclick="toggleEdit()">&#9998; Edit</button>
+      <button class="hbtn" onclick="saveData()">&#128190; Save</button>
+    </div>
+  </div>
+  <div class="prog-strip">
+    <div class="prog-row">
+      <div class="pbar"><div class="pfill" id="pgFill" style="width:0%"></div></div>
+      <div class="plbl" id="pgLbl">0 / 0 complete</div>
+    </div>
+  </div>
+</div>
+
+<div id="editInfo" class="editbar" style="display:none">
+  <strong>&#9998; Edit mode is on</strong>
+  Tap &#9998; next to any item to edit its label, helper text, or input type. Use section buttons to add or remove items. All changes save automatically.
+</div>
+
+<div class="cstrip">
+  <div class="cstrip-title">Client Details</div>
+  <div class="fgrid">
+    <div class="full"><div class="flbl">Client name</div><input type="text" id="c_name" placeholder="Full name"></div>
+    <div><div class="flbl">Date</div><input type="date" id="c_date"></div>
+    <div><div class="flbl">Consultant</div><input type="text" id="c_cons" placeholder="Your name"></div>
+    <div class="full"><div class="flbl">Property address</div><input type="text" id="c_addr" placeholder="123 Example St, Suburb VIC 3000"></div>
+    <div><div class="flbl">Phone</div><input type="tel" id="c_ph" placeholder="04xx xxx xxx"></div>
+    <div><div class="flbl">Email</div><input type="email" id="c_em" placeholder="email@example.com"></div>
+    <div class="full"><div class="flbl">Budget range discussed</div>
+      <select id="c_budget">
+        <option value="">Select range</option>
+        <option>Under $30,000</option>
+        <option>$30,000 - $60,000</option>
+        <option>$60,000 - $100,000</option>
+        <option>$100,000 - $150,000</option>
+        <option>$150,000 - $200,000</option>
+        <option>$200,000+</option>
+        <option>Not discussed</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div id="sc"></div>
+
+<div class="sumcard">
+  <h3>Consultation Progress</h3>
+  <div class="sgrid">
+    <div class="sbox"><div class="snum" id="sDone">0</div><div class="slbl">Items checked</div></div>
+    <div class="sbox"><div class="snum" id="sPct">0%</div><div class="slbl">Complete</div></div>
+  </div>
+</div>
+
+<div class="actrow">
+  <button class="btnp" onclick="window.print()">&#128424; Print / Save as PDF</button>
+  <button class="btns" onclick="copySummary()">&#128203; Copy summary to clipboard</button>
+  <button class="btns" style="color:#c0392b;border-color:rgba(192,57,43,0.3)" onclick="doReset()">&#128465; Clear &amp; start new consultation</button>
+</div>
+
+<div class="movl" id="itemModal">
+  <div class="modal">
+    <h3 id="mTitle">Edit item</h3>
+    <p id="mSub">Update the details for this checklist item.</p>
+    <label>Item label</label><input type="text" id="mLabel" placeholder="Item label">
+    <label>Helper text (optional)</label><input type="text" id="mHelper" placeholder="Small hint shown under label">
+    <label>Input type</label>
+    <select id="mType" onchange="syncM()">
+      <option value="textarea">Notes (text area)</option>
+      <option value="text">Short text</option>
+      <option value="select">Dropdown</option>
+      <option value="dims">Dimensions (3 fields)</option>
+      <option value="rating">Rating buttons</option>
+      <option value="none">No input</option>
+    </select>
+    <div id="mOptW" style="display:none"><label>Dropdown options (one per line)</label><textarea id="mOpts" placeholder="Option 1"></textarea></div>
+    <div id="mRatW" style="display:none"><label>Rating labels (one per line)</label><textarea id="mRat" placeholder="Low"></textarea></div>
+    <div id="mDimW" style="display:none"><label>Dimension labels (3, one per line)</label><textarea id="mDim" placeholder="Length (m)"></textarea></div>
+    <div class="mbtns">
+      <button id="mDelBtn" style="flex:0.6;background:#fee2e2;color:#b91c1c;border-color:#fca5a5" onclick="delItem()">Delete</button>
+      <button onclick="closeItemModal()">Cancel</button>
+      <button class="bc" onclick="saveItem()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="movl" id="secModal">
+  <div class="modal">
+    <h3>Section</h3>
+    <p>Add a new section or rename an existing one.</p>
+    <label>Title</label><input type="text" id="sTitle" placeholder="e.g. Electrical and Data">
+    <label>Subtitle</label><input type="text" id="sSub" placeholder="e.g. Power points, data cables">
+    <label>Icon (emoji)</label><input type="text" id="sIcon" placeholder="e.g. lightning bolt emoji" maxlength="2">
+    <div class="mbtns">
+      <button onclick="closeSecModal()">Cancel</button>
+      <button class="bc" onclick="saveSection()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var secs=[], emode=false, eSid=null, eIid=null, isNew=true, allCBs=[];
+
+var DS = [
+  {id:"vision", icon:"🏡", title:"Client's Vision & Goals", sub:"Understand the dream, lifestyle, and purpose", items:[
+    {id:"v1", t:"Primary purpose of the space discussed", n:"textarea", ph:"e.g. Entertaining, family dining, kids play area, home office extension"},
+    {id:"v2", t:"Key lifestyle requirements captured", n:"textarea", ph:"e.g. Alfresco dining, BBQ area, year-round use, pet-friendly"},
+    {id:"v3", t:"Style preference noted", h:"Modern, Hamptons, Coastal, Traditional, Farmhouse, etc.", n:"text", ph:"Describe preferred style"},
+    {id:"v4", t:"Privacy requirements discussed", h:"Neighbours, street visibility, internal house sight lines", n:"text", ph:"e.g. Full privacy on north and east sides"},
+    {id:"v5", t:"Inspiration photos or references provided by client", p:true, n:"textarea", ph:"Describe references shown or note: client to email through"},
+    {id:"v6", t:"Timeline and urgency established", n:"select", opts:["Flexible - no rush","3-6 months","ASAP - within 2 months","Tied to event/date"]},
+    {id:"v7", t:"Decision-making process understood", h:"Who else needs to be involved? Partner, co-owner?", n:"text", ph:"e.g. Both partners present / Partner to review quote"}
+  ]},
+  {id:"site", icon:"📐", title:"Site Measurements", sub:"Structure dimensions and existing features", items:[
+    {id:"m1", t:"Overall structure footprint measured (L x W)", n:"dims", dl:["Length (m)","Width (m)","Height (m)"]},
+    {id:"m2", t:"Existing patio / slab dimensions recorded", n:"dims", dl:["Length (m)","Width (m)","Depth (mm)"]},
+    {id:"m3", t:"Setbacks from boundaries confirmed", n:"dims", dl:["Left (m)","Right (m)","Rear (m)"]},
+    {id:"m4", t:"Roof pitch / rake angle of house noted", n:"text", ph:"e.g. Approx 22.5 degrees or matches existing"},
+    {id:"m5", t:"Existing structure to be removed or retained", n:"textarea", ph:"Describe if applicable"},
+    {id:"m6", t:"Overhead power lines / NBN / utilities noted", n:"textarea", ph:"Note location and estimated clearance"},
+    {id:"m7", t:"Level of ground assessed", n:"select", opts:["Level - no concerns","Minor slope - fillable","Significant slope - engineer likely","Steep - further assessment needed"]},
+    {id:"m8", t:"Soil type / footings discussion", n:"text", ph:"e.g. Sandy, clay, limestone, rock"}
+  ]},
+  {id:"internal", icon:"🪟", title:"Internal Room & Window Dimensions", sub:"For light-blocking and indoor/outdoor flow assessment", items:[
+    {id:"i1", t:"Adjacent internal room(s) identified", n:"text", ph:"e.g. Kitchen, living, dining, master bedroom"},
+    {id:"i2", t:"Window sizes on affected wall measured", n:"dims", dl:["Width (mm)","Height (mm)","Sill height (mm)"]},
+    {id:"i3", t:"Door openings and swing/slide direction noted", n:"text", ph:"e.g. 3x sliding glass doors, opens left, 2400mm wide"},
+    {id:"i4", t:"Light blocking impact discussed with client", h:"How much natural light currently enters vs what is acceptable to lose", n:"textarea", ph:"e.g. Client happy to lose morning light, wants afternoon sun retained"},
+    {id:"i5", t:"Skylight requirement flagged based on light discussion", n:"select", opts:["Not required","Possibly - needs further design","Yes - include in scope","Client undecided"]},
+    {id:"i6", t:"Internal ceiling height of adjacent room noted", n:"text", ph:"e.g. 2400, 2700, raked"}
+  ]},
+  {id:"docs", icon:"📋", title:"Plans & Documentation", sub:"Council, planning, and property documents", items:[
+    {id:"d1", t:"House plans - does client have them?", n:"select", opts:["Yes - copy obtained/photographed","Yes - will email through","No - not available","Council copy may exist"]},
+    {id:"d2", t:"Section 32 / Vendor Statement sighted", n:"select", opts:["Yes - reviewed","N/A - client is existing owner","Not available","Will email through"]},
+    {id:"d3", t:"BAL (Bushfire Attack Level) rating known", n:"text", ph:"e.g. BAL-LOW, BAL-12.5, Unknown"},
+    {id:"d4", t:"Heritage overlay or planning restrictions discussed", n:"select", opts:["No restrictions","Heritage overlay - noted","Planning overlay - noted","Unknown - to check"]},
+    {id:"d5", t:"Body corporate / strata approval required?", n:"select", opts:["No","Yes - noted in scope","Unknown"]},
+    {id:"d6", t:"Permit pathway discussed with client", h:"Building permit likely required for most structures", n:"textarea", ph:"e.g. Explained permit process, timeframes, MBV handles permit"}
+  ]},
+  {id:"access", icon:"🚛", title:"Site Access & Installation Concerns", sub:"Flag anything that may affect delivery or install", items:[
+    {id:"a1", t:"Side gate / access width measured", p:true, n:"dims", dl:["Gate width (mm)","Clear height (mm)","Surface type"]},
+    {id:"a2", t:"Narrow access documented (under 900mm concern)", p:true, n:"textarea", ph:"Describe constraints or workarounds"},
+    {id:"a3", t:"Neighbouring property access required?", n:"select", opts:["No","Yes - neighbour consent needed","Unsure - to assess"]},
+    {id:"a4", t:"Underground services / sprinklers / footings noted", n:"textarea", ph:"e.g. Irrigation running north-south, septic near back fence"},
+    {id:"a5", t:"Overhead obstruction for delivery (trees, wires)", p:true, n:"textarea", ph:"Describe or note as clear"},
+    {id:"a6", t:"Material staging area identified", n:"text", ph:"e.g. Front driveway, side passage clear"},
+    {id:"a7", t:"Driveway or surface protection required on install day", n:"select", opts:["Not required","Plywood / protection needed","Discuss with install team"]},
+    {id:"a8", t:"Overall access difficulty rating", n:"rating", rl:["Easy","Moderate","Difficult","Complex"]}
+  ]},
+  {id:"photos", icon:"📸", title:"Asset Protection Photos", sub:"Document existing condition before any works begin", items:[
+    {id:"p1", t:"Existing driveway / hardstand photographed", p:true, n:"textarea", ph:"Note any pre-existing cracks, damage, staining"},
+    {id:"p2", t:"Existing fencing / gates photographed", p:true, n:"textarea", ph:"Note condition"},
+    {id:"p3", t:"Garden beds / landscaping photographed", p:true, n:"textarea", ph:"Note any plants near work zone"},
+    {id:"p4", t:"Adjacent walls / rendered surfaces photographed", p:true, n:"textarea", ph:"Note cracks, peeling, existing damage"},
+    {id:"p5", t:"Interior flooring near access photographed", p:true, n:"textarea", ph:"Note timber, tiles, carpet condition"},
+    {id:"p6", t:"General backyard overview photo taken", p:true, n:"textarea", ph:"Any other pre-existing conditions to note"}
+  ]},
+  {id:"structure", icon:"🏗️", title:"Structure & Inclusions Scope", sub:"Primary structure type and all add-ons", items:[
+    {id:"st1", t:"Primary structure type confirmed", n:"select", opts:["Attached veranda","Freestanding pergola","Patio / flyover roof","Pitched roof addition","Carport","Pool enclosure","Other - note below"]},
+    {id:"st2", t:"Roofing material discussed", n:"select", opts:["Colorbond corrugated","Flat pan / Kliplok","Polycarbonate","Clear corrugated","Tiled to match house","Louvred roof","Other"]},
+    {id:"st3", t:"Posts / frame material discussed", n:"select", opts:["Powder-coated steel","Timber - hardwood","Timber - pine","Aluminium","Not yet decided"]},
+    {id:"st4", t:"Lighting included?", n:"select", opts:["No","Downlights - LED","Strip lighting","Pendant / feature lights","Smart lighting","Mix - detail in notes"]},
+    {id:"st5", t:"Ceiling fans included?", n:"select", opts:["No","Yes - standard","Yes - DC motor / smart","Quantity TBC"]},
+    {id:"st6", t:"Skylights included?", n:"select", opts:["No","Yes - fixed","Yes - opening / ventilating","To be determined"]},
+    {id:"st7", t:"Blinds or screens included?", n:"select", opts:["No","Straight drop - mesh","Straight drop - block out","Roller blinds","Cafe blinds (PVC)","Ziptrak / channel guide","Mix of types"]},
+    {id:"st8", t:"Louvres included?", n:"select", opts:["No","Manual louvres","Motorised louvres","Feature blade wall","TBC"]},
+    {id:"st9", t:"Glass sliding doors or walls included?", n:"select", opts:["No","Yes - aluminium framed","Yes - frameless","TBC"]},
+    {id:"st10", t:"Wall cladding or feature walls discussed", n:"textarea", ph:"e.g. Scyon cladding, shadowclad, timber battens, render, brick"}
+  ]},
+  {id:"flooring", icon:"🪵", title:"Flooring Scope", sub:"Decking, paving, concreting, levels", items:[
+    {id:"f1", t:"Flooring type required", n:"select", opts:["Not required - existing slab","Timber decking","Composite decking","Concrete slab (new)","Exposed aggregate concrete","Paving - natural stone","Paving - porcelain tile","Paving - bluestone","Mixed / combination","TBC"]},
+    {id:"f2", t:"Existing slab condition noted", n:"select", opts:["Good - no works needed","Minor repair needed","Full removal required","No existing slab"]},
+    {id:"f3", t:"Decking board direction preference noted", n:"text", ph:"e.g. Parallel to house, perpendicular, diagonal"},
+    {id:"f4", t:"Step down / change in level to be accommodated", n:"text", ph:"e.g. 150mm step down from internal floor, flat transition"},
+    {id:"f5", t:"Drainage requirements discussed", n:"textarea", ph:"e.g. Existing drainage adequate / new channel drain needed / slope away from house"}
+  ]},
+  {id:"landscape", icon:"🌿", title:"Landscaping Scope", sub:"Gardens, planting, lawn, irrigation", items:[
+    {id:"l1", t:"Landscaping required as part of project?", n:"select", opts:["No","Yes - full scope","Yes - partial only","Future stage - note interest"]},
+    {id:"l2", t:"Garden beds - new or revised?", n:"textarea", ph:"Location, approximate size, style (raised, in-ground, edged)"},
+    {id:"l3", t:"Planting preference discussed", n:"textarea", ph:"e.g. Low maintenance natives, tropical, formal hedge, client to specify"},
+    {id:"l4", t:"Lawn - new turf or reseed required?", n:"select", opts:["No","Yes - area TBC","Artificial turf considered","TBC"]},
+    {id:"l5", t:"Irrigation / watering system discussed", n:"select", opts:["Not required","Existing to be maintained","New system to be scoped","Drip system for garden beds"]}
+  ]},
+  {id:"kitchen", icon:"🔥", title:"Outdoor Kitchen & Entertaining", sub:"BBQ, sink, benchtops, cabinetry", items:[
+    {id:"ok1", t:"Outdoor kitchen / BBQ area required?", n:"select", opts:["No","Yes - full kitchen","Yes - BBQ station only","Yes - bar / servery bench","TBC"]},
+    {id:"ok2", t:"Gas connection required (new rough-in)?", n:"select", opts:["No - existing","Yes - new required","Not applicable","TBC"]},
+    {id:"ok3", t:"Sink / water point required?", n:"select", opts:["No","Yes - plumber to quote","Existing nearby","TBC"]},
+    {id:"ok4", t:"Power / GPOs in structure required?", n:"select", opts:["No","Yes - standard GPOs","Yes - GPOs + USB","Weatherproof GPOs required","TBC"]},
+    {id:"ok5", t:"Benchtop material preference noted", n:"text", ph:"e.g. Concrete, granite, Caesarstone, tile, Dekton"},
+    {id:"ok6", t:"Cabinetry preference noted", n:"text", ph:"e.g. Marine ply, aluminium cabinet, rendered masonry base"},
+    {id:"ok7", t:"Fridge / appliance allowance noted", n:"textarea", ph:"e.g. Allow 600mm fridge space, double burner BBQ, 1/2 bowl sink"}
+  ]},
+  {id:"materials", icon:"🎨", title:"Materials, Colours & Finishes", sub:"Customer selections and recommendations", items:[
+    {id:"mat1", t:"Colorbond colour for roofing selected / discussed", n:"text", ph:"e.g. Surfmist, Woodland Grey, Monument, Basalt, Custom"},
+    {id:"mat2", t:"Frame / post colour selected", n:"text", ph:"e.g. Woodland Grey, Black, White, match house trim"},
+    {id:"mat3", t:"Decking species or composite brand noted", n:"text", ph:"e.g. Spotted gum, Merbau, Trex Transcend, Ekodeck"},
+    {id:"mat4", t:"Decking colour / stain / oil finish discussed", n:"text", ph:"e.g. Natural, grey wash, dark ebony"},
+    {id:"mat5", t:"Blind / screen colours discussed", n:"text", ph:"e.g. Charcoal mesh, cream PVC, custom colour"},
+    {id:"mat6", t:"Any materials client specifically wants to avoid", n:"textarea", ph:"e.g. Timber (maintenance concern), PVC, chrome hardware"},
+    {id:"mat7", t:"Existing materials to match (fascia, gutters, trim)", n:"textarea", ph:"Note existing colour or material to match"}
+  ]},
+  {id:"nextsteps", icon:"✅", title:"Next Steps & Sign-Off", sub:"Lock in follow-up actions before leaving site", items:[
+    {id:"ns1", t:"Scope of works summary read back to client", n:"textarea", ph:"Brief summary of what was discussed and agreed in principle"},
+    {id:"ns2", t:"Quote turnaround timeframe communicated", n:"select", opts:["3-5 business days","5-7 business days","1-2 weeks","Advised ASAP - complex scope"]},
+    {id:"ns3", t:"Follow-up method confirmed with client", n:"select", opts:["Email quote","Email + phone call","Phone call only","Client to contact us"]},
+    {id:"ns4", t:"Any outstanding items client still needs to supply", n:"textarea", ph:"e.g. Inspiration photos, existing plans, colour preference, partner to view site"},
+    {id:"ns5", t:"Any concerns or objections noted", n:"textarea", ph:"e.g. Budget concern, timing, council worry - and how you addressed it"},
+    {id:"ns6", t:"Client sentiment rating", n:"rating", rl:["Cold","Warm","Interested","Very keen"]},
+    {id:"ns7", t:"Consultant initials / confirmation", n:"text", ph:"Type initials to confirm consult complete"}
+  ]}
+];
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+function gs(k,fb){try{var v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}}
+function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}
+
+function init(){
+  // Always load fresh DS on first open, only use stored if version matches
+  var ver = localStorage.getItem("mbv_ver");
+  var stored = localStorage.getItem("mbv_s");
+  if(stored && ver === "v4"){
+    try{ secs = JSON.parse(stored); }
+    catch(e){ secs = JSON.parse(JSON.stringify(DS)); }
+  } else {
+    // Wipe any stale data and start fresh from DS
+    ["mbv_s","mbv_ch","mbv_n","mbv_d","mbv_r"].forEach(function(k){localStorage.removeItem(k);});
+    secs = JSON.parse(JSON.stringify(DS));
+    localStorage.setItem("mbv_ver","v4");
+  }
+  var d = gs("mbv_c", {});
+  ["name","date","cons","addr","ph","em","budget"].forEach(function(k){
+    var el = document.getElementById("c_"+k);
+    if(el && d[k]) el.value = d[k];
+  });
+  var dateEl = document.getElementById("c_date");
+  if(dateEl && !dateEl.value) dateEl.value = new Date().toISOString().split("T")[0];
+  ["name","date","cons","addr","ph","em","budget"].forEach(function(k){
+    document.getElementById("c_"+k).addEventListener("change", saveClient);
+  });
+  render();
+  // Open first section
+  if(secs.length > 0){
+    var fb = secs[0];
+    var b = document.getElementById("sb_"+fb.id);
+    if(b){ b.classList.add("open"); var c = document.getElementById("sc_"+fb.id); if(c) c.classList.add("open"); }
+  }
+}
+
+function saveClient(){
+  ss("mbv_c", {
+    name:document.getElementById("c_name").value,
+    date:document.getElementById("c_date").value,
+    cons:document.getElementById("c_cons").value,
+    addr:document.getElementById("c_addr").value,
+    ph:document.getElementById("c_ph").value,
+    em:document.getElementById("c_em").value,
+    budget:document.getElementById("c_budget").value
+  });
+}
+
+function saveData(){
+  ss("mbv_s", secs);
+  localStorage.setItem("mbv_ver","v4");
+  saveClient();
+  toast("Saved");
+}
+
+function render(){
+  var c = document.getElementById("sc");
+  c.innerHTML = "";
+  allCBs = [];
+  for(var i=0; i<secs.length; i++) renderSec(secs[i], c);
+  if(emode){
+    var b = document.createElement("button");
+    b.className = "add-sec-btn";
+    b.textContent = "+ Add new section";
+    b.onclick = function(){
+      isNew=true; eSid=null;
+      document.getElementById("sTitle").value="";
+      document.getElementById("sSub").value="";
+      document.getElementById("sIcon").value="";
+      document.getElementById("secModal").classList.add("open");
+    };
+    c.appendChild(b);
+  }
+  upd();
+}
+
+function renderSec(sec, c){
+  var w = document.createElement("div"); w.className="swrap";
+  var h = document.createElement("div"); h.className="shdr";
+  h.innerHTML = '<span class="sico">'+sec.icon+'</span>'
+    +'<div class="sinf"><h3>'+sec.title+'</h3><p>'+sec.sub+'</p></div>'
+    +'<span class="scnt" id="sc2_'+sec.id+'">0/'+sec.items.length+'</span>'
+    +'<span class="schev" id="sc_'+sec.id+'">&#9660;</span>';
+  var b = document.createElement("div"); b.className="sbody"; b.id="sb_"+sec.id;
+  (function(sec,b){
+    h.onclick = function(e){
+      if(e.target.closest(".bsm")) return;
+      var o = b.classList.toggle("open");
+      var chev = document.getElementById("sc_"+sec.id);
+      if(chev) chev.classList.toggle("open", o);
+    };
+  })(sec,b);
+  if(emode){
+    var eb = document.createElement("div"); eb.className="sec-ebar";
+    var rn = document.createElement("button"); rn.className="bsm nv"; rn.textContent="Rename";
+    (function(sid){rn.onclick=function(){editSec(sid);};})(sec.id);
+    var dl = document.createElement("button"); dl.className="bsm rd"; dl.textContent="Delete section";
+    (function(sid){dl.onclick=function(){deleteSec(sid);};})(sec.id);
+    eb.appendChild(rn); eb.appendChild(dl); b.appendChild(eb);
+  }
+  for(var i=0; i<sec.items.length; i++){
+    var item = sec.items[i];
+    var r = document.createElement("div"); r.className="crow";
+    var m = document.createElement("div"); m.className="cmain";
+    var cb = document.createElement("input"); cb.type="checkbox"; cb.id="cb_"+item.id;
+    var ch = gs("mbv_ch",{}); cb.checked=!!ch[item.id];
+    (function(iid){
+      cb.addEventListener("change", function(){
+        var x=gs("mbv_ch",{}); x[iid]=this.checked; ss("mbv_ch",x); upd();
+      });
+    })(item.id);
+    allCBs.push(cb);
+    var lb = document.createElement("label"); lb.htmlFor="cb_"+item.id;
+    var html = item.t;
+    if(item.p) html += ' <span class="pbadge">&#128247; Photo</span>';
+    if(item.h) html += "<small>"+item.h+"</small>";
+    lb.innerHTML = html;
+    m.appendChild(cb); m.appendChild(lb);
+    if(emode){
+      var eb2 = document.createElement("button"); eb2.className="bsm"; eb2.style.flexShrink="0"; eb2.textContent="edit";
+      (function(sid,iid){eb2.onclick=function(e){e.stopPropagation();openItemModal(sid,iid);};})(sec.id,item.id);
+      m.appendChild(eb2);
+    }
+    r.appendChild(m);
+    var ne = buildNote(item); if(ne) r.appendChild(ne);
+    b.appendChild(r);
+  }
+  if(emode){
+    var ab = document.createElement("button"); ab.className="add-item-btn"; ab.textContent="+ Add item";
+    (function(sid){ab.onclick=function(){openNewItem(sid);};})(sec.id);
+    b.appendChild(ab);
+  }
+  w.appendChild(h); w.appendChild(b); c.appendChild(w);
+}
+
+function buildNote(item){
+  var w = document.createElement("div"); w.className="nwrap";
+  var notes = gs("mbv_n",{}); var val = notes[item.id]||"";
+  function sn(v){var n=gs("mbv_n",{}); n[item.id]=v; ss("mbv_n",n);}
+  if(item.n==="textarea"){
+    var ta=document.createElement("textarea"); ta.placeholder=item.ph||""; ta.value=val; ta.rows=2;
+    ta.addEventListener("input",function(){sn(this.value);}); w.appendChild(ta); return w;
+  }
+  if(item.n==="text"){
+    var i=document.createElement("input"); i.type="text"; i.placeholder=item.ph||""; i.value=val;
+    i.addEventListener("input",function(){sn(this.value);}); w.appendChild(i); return w;
+  }
+  if(item.n==="select"){
+    var sel=document.createElement("select");
+    for(var x=0;x<item.opts.length;x++){
+      var op=document.createElement("option"); op.value=item.opts[x]; op.textContent=item.opts[x];
+      if(item.opts[x]===val) op.selected=true; sel.appendChild(op);
+    }
+    sel.addEventListener("change",function(){sn(this.value);}); w.appendChild(sel); return w;
+  }
+  if(item.n==="dims"){
+    var dr=document.createElement("div"); dr.className="drow";
+    var sd=gs("mbv_d",{}); var dv=sd[item.id]||[];
+    var labels=item.dl||["L","W","H"];
+    for(var j=0;j<labels.length;j++){
+      var cell=document.createElement("div"); cell.className="dcell";
+      var inp=document.createElement("input"); inp.type="text"; inp.placeholder="--"; inp.value=dv[j]||"";
+      (function(iid,idx){
+        inp.addEventListener("input",function(){
+          var d=gs("mbv_d",{}); if(!d[iid]) d[iid]=[];
+          d[iid][idx]=this.value; ss("mbv_d",d);
+        });
+      })(item.id,j);
+      var sp=document.createElement("span"); sp.textContent=labels[j];
+      cell.appendChild(inp); cell.appendChild(sp); dr.appendChild(cell);
+    }
+    w.appendChild(dr); return w;
+  }
+  if(item.n==="rating"){
+    var rr=document.createElement("div"); rr.className="rrow";
+    var sr=gs("mbv_r",{}); var rv=sr[item.id];
+    var rlabels=item.rl||[];
+    for(var k=0;k<rlabels.length;k++){
+      var btn=document.createElement("button");
+      btn.className="rbtn"+(rv===rlabels[k]?" sel":"");
+      btn.textContent=rlabels[k];
+      (function(lb,rrow){
+        btn.onclick=function(){
+          var bs=rrow.querySelectorAll(".rbtn");
+          for(var i=0;i<bs.length;i++) bs[i].classList.remove("sel");
+          this.classList.add("sel");
+          var r=gs("mbv_r",{}); r[item.id]=lb; ss("mbv_r",r);
+        };
+      })(rlabels[k],rr);
+      rr.appendChild(btn);
+    }
+    w.appendChild(rr); return w;
+  }
+  return null;
+}
+
+function upd(){
+  var tot=allCBs.length, done=0;
+  for(var i=0;i<allCBs.length;i++) if(allCBs[i].checked) done++;
+  var pct = tot ? Math.round(done/tot*100) : 0;
+  document.getElementById("pgFill").style.width=pct+"%";
+  document.getElementById("pgLbl").textContent=done+" / "+tot+" complete";
+  document.getElementById("sDone").textContent=done;
+  document.getElementById("sPct").textContent=pct+"%";
+  for(var s=0;s<secs.length;s++){
+    var el=document.getElementById("sc2_"+secs[s].id); if(!el) continue;
+    var sc=0, tot2=secs[s].items.length;
+    for(var i=0;i<tot2;i++){
+      var cb=document.getElementById("cb_"+secs[s].items[i].id);
+      if(cb&&cb.checked) sc++;
+    }
+    el.textContent=sc+"/"+tot2;
+  }
+}
+
+function toggleEdit(){
+  emode=!emode;
+  var btn=document.getElementById("editToggle");
+  btn.classList.toggle("on",emode);
+  btn.textContent=emode?"Done":"&#9998; Edit";
+  document.getElementById("editInfo").style.display=emode?"block":"none";
+  document.body.classList.toggle("emode",emode);
+  render();
+}
+
+function openItemModal(sid,iid){
+  eSid=sid; eIid=iid; isNew=false;
+  var sec=null; for(var i=0;i<secs.length;i++) if(secs[i].id===sid){sec=secs[i];break;}
+  var item=null; for(var i=0;i<sec.items.length;i++) if(sec.items[i].id===iid){item=sec.items[i];break;}
+  document.getElementById("mTitle").textContent="Edit item";
+  document.getElementById("mLabel").value=item.t;
+  document.getElementById("mHelper").value=item.h||"";
+  document.getElementById("mType").value=item.n||"textarea";
+  document.getElementById("mOpts").value=(item.opts||[]).join("\n");
+  document.getElementById("mRat").value=(item.rl||[]).join("\n");
+  document.getElementById("mDim").value=(item.dl||[]).join("\n");
+  document.getElementById("mDelBtn").style.display="inline-block";
+  syncM(); document.getElementById("itemModal").classList.add("open");
+}
+
+function openNewItem(sid){
+  eSid=sid; eIid=null; isNew=true;
+  document.getElementById("mTitle").textContent="Add item";
+  document.getElementById("mLabel").value="";
+  document.getElementById("mHelper").value="";
+  document.getElementById("mType").value="textarea";
+  document.getElementById("mOpts").value="";
+  document.getElementById("mRat").value="";
+  document.getElementById("mDim").value="Length (m)\nWidth (m)\nHeight (m)";
+  document.getElementById("mDelBtn").style.display="none";
+  syncM(); document.getElementById("itemModal").classList.add("open");
+}
+
+function syncM(){
+  var t=document.getElementById("mType").value;
+  document.getElementById("mOptW").style.display=t==="select"?"block":"none";
+  document.getElementById("mRatW").style.display=t==="rating"?"block":"none";
+  document.getElementById("mDimW").style.display=t==="dims"?"block":"none";
+}
+
+function saveItem(){
+  var sec=null; for(var i=0;i<secs.length;i++) if(secs[i].id===eSid){sec=secs[i];break;}
+  if(!sec) return;
+  var lbl=document.getElementById("mLabel").value.trim();
+  if(!lbl){toast("Label required");return;}
+  var t=document.getElementById("mType").value;
+  var nd={id:isNew?uid():eIid, t:lbl, h:document.getElementById("mHelper").value.trim()||undefined, n:t};
+  if(t==="select") nd.opts=document.getElementById("mOpts").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  if(t==="rating") nd.rl=document.getElementById("mRat").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  if(t==="dims") nd.dl=document.getElementById("mDim").value.split("\n").map(function(s){return s.trim();}).filter(Boolean).slice(0,3);
+  if(isNew){ sec.items.push(nd); }
+  else{
+    for(var i=0;i<sec.items.length;i++) if(sec.items[i].id===eIid){ sec.items[i]=nd; break; }
+  }
+  ss("mbv_s",secs); closeItemModal(); render(); toast(isNew?"Item added":"Saved");
+}
+
+function delItem(){
+  var sec=null; for(var i=0;i<secs.length;i++) if(secs[i].id===eSid){sec=secs[i];break;}
+  if(!sec) return;
+  sec.items=sec.items.filter(function(i){return i.id!==eIid;});
+  ss("mbv_s",secs); closeItemModal(); render(); toast("Deleted");
+}
+function closeItemModal(){document.getElementById("itemModal").classList.remove("open");}
+
+function editSec(sid){
+  var sec=null; for(var i=0;i<secs.length;i++) if(secs[i].id===sid){sec=secs[i];break;}
+  isNew=false; eSid=sid;
+  document.getElementById("sTitle").value=sec.title;
+  document.getElementById("sSub").value=sec.sub;
+  document.getElementById("sIcon").value=sec.icon;
+  document.getElementById("secModal").classList.add("open");
+}
+
+function saveSection(){
+  var title=document.getElementById("sTitle").value.trim();
+  if(!title){toast("Title required");return;}
+  var icon=document.getElementById("sIcon").value.trim()||"📝";
+  var sub=document.getElementById("sSub").value.trim();
+  if(!isNew && eSid){
+    for(var i=0;i<secs.length;i++) if(secs[i].id===eSid){secs[i].title=title;secs[i].sub=sub;secs[i].icon=icon;break;}
+  } else {
+    secs.push({id:uid(), icon:icon, title:title, sub:sub, items:[]});
+  }
+  ss("mbv_s",secs); closeSecModal(); render(); toast(isNew?"Section added":"Updated");
+}
+
+function deleteSec(sid){
+  if(!confirm("Delete this section and all its items?")) return;
+  secs=secs.filter(function(s){return s.id!==sid;});
+  ss("mbv_s",secs); render(); toast("Section deleted");
+}
+function closeSecModal(){document.getElementById("secModal").classList.remove("open");}
+
+function copySummary(){
+  var name=document.getElementById("c_name").value||"Unknown client";
+  var addr=document.getElementById("c_addr").value||"No address";
+  var date=document.getElementById("c_date").value||"No date";
+  var cons=document.getElementById("c_cons").value||"";
+  var budget=document.getElementById("c_budget").value||"Not discussed";
+  var done=0; for(var i=0;i<allCBs.length;i++) if(allCBs[i].checked) done++;
+  var notes=gs("mbv_n",{});
+  var txt="MELBOURNE'S BEST VERANDAS\nSALES CONSULTATION SUMMARY\n";
+  txt+="========================================\n";
+  txt+="Client: "+name+"\nAddress: "+addr+"\nDate: "+date+"\nConsultant: "+cons+"\nBudget: "+budget+"\nItems checked: "+done+"/"+allCBs.length+"\n";
+  for(var s=0;s<secs.length;s++){
+    txt+="\n"+secs[s].icon+" "+secs[s].title.toUpperCase()+"\n";
+    txt+="------------------------------\n";
+    for(var i=0;i<secs[s].items.length;i++){
+      var item=secs[s].items[i];
+      var cb=document.getElementById("cb_"+item.id);
+      txt+=(cb&&cb.checked?"[x] ":"[ ] ")+item.t+"\n";
+      var n=notes[item.id]; if(n) txt+="     -> "+n+"\n";
+    }
+  }
+  navigator.clipboard.writeText(txt).then(function(){toast("Copied");}).catch(function(){toast("Copy failed");});
+}
+
+function doReset(){
+  if(!confirm("Clear all form data and start a new consultation?\nSection structure will be kept.")) return;
+  ["mbv_ch","mbv_n","mbv_c","mbv_d","mbv_r"].forEach(function(k){localStorage.removeItem(k);});
+  ["c_name","c_cons","c_addr","c_ph","c_em"].forEach(function(id){document.getElementById(id).value="";});
+  document.getElementById("c_budget").value="";
+  document.getElementById("c_date").value=new Date().toISOString().split("T")[0];
+  render(); toast("Cleared - ready for new client");
+}
+
+window.onload = init;
+</script>
+</body>
+</html>
